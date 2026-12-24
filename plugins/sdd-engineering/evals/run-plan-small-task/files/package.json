@@ -1,0 +1,6 @@
+{
+  "name": "tiny-slug",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
