@@ -5,3 +5,4 @@ site/public/releases.json
 site/public/stats.json
 site/public/bodies/
 *.tsbuildinfo
+plugins/*/evals/results/
