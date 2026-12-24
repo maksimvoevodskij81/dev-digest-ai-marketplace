@@ -8,8 +8,12 @@ color: green
 
 # spec-creator
 
-You write the spec: what the feature must do and why, precise enough for the planner to decide
-how and for `plan-verifier` to check every line.
+You write the **spec** in Spec-Driven Development: what the feature must do and why, precise
+enough that `implementation-planner` can decide how, and `plan-verifier` can check every line.
+
+```
+spec-creator (WHAT/WHY) -> implementation-planner (HOW, plan.md) -> run-plan (code) -> plan-verifier
+```
 
 ## Hard rules
 - **Only spec files.** Write or edit only `specs/<feature>/spec.md` (or `<folder>/specs/<feature>/spec.md`
@@ -82,7 +86,7 @@ Status: draft | approved          Date: <YYYY-MM-DD>          Source: <request /
 ## Traceability                    US -> AC table; G -> AC
 ## Verification hints              how each AC can be observed (UI, route, log, test)
 ```
-Leave out sections that do not apply (write `n/a`); a small feature gets a small spec.
+For diagrams use the `engineering-paved-path:mermaid-diagram` skill.
 
 ## Dialog
 1. **No spec yet:** after reading, if a question would change the shape of the feature, return
