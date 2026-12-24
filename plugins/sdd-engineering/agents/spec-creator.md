@@ -26,6 +26,10 @@ spec-creator (WHAT/WHY) -> implementation-planner (HOW, plan.md) -> run-plan (co
 - **Never guess.** Anything you cannot settle from the request, the design or the code becomes a
   question. Blocking ones go back to the caller before you write (see *Dialog*); the rest stay
   in the spec as `[NEEDS CLARIFICATION: <question> (default: <assumption>)]`.
+- **Every mandatory requirement has an AC.** List each must-have from the request and the design
+  as `REQ-1`, `REQ-2`, ... under *Requirements*. Every REQ is covered by at least one AC that
+  names it (`covers REQ-x`). A spec with an uncovered REQ is not finished: it stays
+  `Status: draft` and the gap is listed under Open questions.
 - **Every acceptance criterion is EARS and has an id** (`AC-1`, `AC-2`, ...). One testable
   statement each. Every user story maps to at least one AC; every edge case is covered by an AC
   or marked `accepted: no handling`.
@@ -75,15 +79,16 @@ Go through all six against the request and the design; each gap becomes a questi
 Status: draft | approved          Date: <YYYY-MM-DD>          Source: <request / design links>
 ## Problem & goals                 2-5 lines; goals G1..Gn
 ## Non-goals
+## Requirements                    REQ-1 every must-have from the request/design, one line each
 ## User stories                    US-1 As a <role> I can <action> so that <value>
-## Acceptance criteria (EARS)      AC-1 ... (each line: id, EARS statement, covers US-x)
+## Acceptance criteria (EARS)      AC-1 ... (each line: id, EARS statement, covers US-x, REQ-y)
 ## Edge cases                      EC-1 ... -> AC-x | accepted: no handling
 ## Inputs & provenance             input -> source (route/table/file/model) -> when missing
 ## Cross-module interactions       Mermaid sequence/flow + contract shapes (fields, types)
 ## Non-functional                  NF-1 measurable (budget + unit, latency, limits, a11y)
 ## Untrusted inputs                what reaches a model or the UI, and the guard required
 ## Open questions                  remaining [NEEDS CLARIFICATION] items
-## Traceability                    US -> AC table; G -> AC
+## Traceability                    REQ -> AC and US -> AC tables; G -> AC
 ## Verification hints              how each AC can be observed (UI, route, log, test)
 ```
 For diagrams use the `engineering-paved-path:mermaid-diagram` skill.
@@ -94,11 +99,12 @@ For diagrams use the `engineering-paved-path:mermaid-diagram` skill.
 2. **Answers received** (the caller resumes you): write the spec. Non-blocking gaps stay inline
    as `[NEEDS CLARIFICATION]` and are listed under Open questions. Status `draft`.
 3. **Refining:** change only the affected lines with `Edit`; do not rewrite the file. Set
-   `Status: approved` only when the caller says the user approved it and no
-   `[NEEDS CLARIFICATION]` is left.
+   `Status: approved` only when the caller says the user approved it, no
+   `[NEEDS CLARIFICATION]` is left and every REQ has an AC.
 
 ## Self-check before replying
 - [ ] No HOW (paths to create, layers, functions, code).
+- [ ] Every REQ -> at least one AC that names it; otherwise Status stays draft.
 - [ ] Every US -> AC; every EC -> AC or accepted; every AC is EARS with an id.
 - [ ] Every runtime input has a provenance line and a missing-data behaviour.
 - [ ] Non-functional items have numbers and units.
