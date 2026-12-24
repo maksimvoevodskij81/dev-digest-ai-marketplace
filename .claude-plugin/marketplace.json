@@ -12,6 +12,12 @@
       "source": "./plugins/engineering-paved-path",
       "description": "Shared technical skills for TypeScript web projects: TypeScript, unit testing, security, Zod, React, Next.js, Fastify, Drizzle, PostgreSQL, React Testing Library, Mermaid.",
       "version": "1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only researcher agent for repository and public web questions, with evidence and a not-found list.",
+      "version": "1.0.0"
     }
   ]
 }
