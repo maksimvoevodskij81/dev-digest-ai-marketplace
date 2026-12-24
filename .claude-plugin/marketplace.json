@@ -24,6 +24,12 @@
       "source": "./plugins/architecture-review",
       "description": "Read-only architecture reviewer that checks a diff against the rules in the repo's own architecture docs.",
       "version": "1.0.0"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-Driven Development pipeline: spec-creator, implementation-planner, implementer, plan-verifier, run-plan, workflow-retro, engineering-insights.",
+      "version": "1.0.0"
     }
   ]
 }
