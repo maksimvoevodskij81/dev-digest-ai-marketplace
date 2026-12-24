@@ -1,8 +1,35 @@
 {
   "name": "dev-digest-ai-marketplace",
-  "owner": { "name": "maksimvoevodskij81" },
+  "owner": {
+    "name": "maksimvoevodskij81"
+  },
   "metadata": {
     "description": "Reusable parts of the DevDigest harness: an SDD workflow and its dependency plugins."
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared technical skills for TypeScript web projects: TypeScript, unit testing, security, Zod, React, Next.js, Fastify, Drizzle, PostgreSQL, React Testing Library, Mermaid.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only researcher agent for repository and public web questions, with evidence and a not-found list.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only architecture reviewer that checks a diff against the rules in the repo's own architecture docs.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-Driven Development pipeline: spec-creator, implementation-planner, implementer, plan-verifier, run-plan, workflow-retro, engineering-insights.",
+      "version": "1.0.0"
+    }
+  ]
 }
