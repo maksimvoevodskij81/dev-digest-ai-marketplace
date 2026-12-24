@@ -18,6 +18,12 @@
       "source": "./plugins/research-tools",
       "description": "Read-only researcher agent for repository and public web questions, with evidence and a not-found list.",
       "version": "1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only architecture reviewer that checks a diff against the rules in the repo's own architecture docs.",
+      "version": "1.0.0"
     }
   ]
 }
