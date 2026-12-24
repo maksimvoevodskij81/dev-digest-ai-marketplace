@@ -23,3 +23,16 @@ jobs:
           done
       - name: No secrets or absolute paths
         run: node scripts/check-portable.mjs
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build index
+        run: npm run build:index
+      - name: Build site
+        run: cd site && npm ci && npm run build
