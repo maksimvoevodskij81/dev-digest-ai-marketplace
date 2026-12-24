@@ -1,0 +1,14 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "A read-only architecture reviewer that checks a diff against the rules written in the repository's own architecture docs and cites rule and path:line for every finding.",
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ],
+  "author": {
+    "name": "maksimvoevodskij81"
+  }
+}

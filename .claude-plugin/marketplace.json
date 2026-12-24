@@ -1,8 +1,17 @@
 {
   "name": "dev-digest-ai-marketplace",
-  "owner": { "name": "maksimvoevodskij81" },
+  "owner": {
+    "name": "maksimvoevodskij81"
+  },
   "metadata": {
     "description": "Reusable parts of the DevDigest harness: an SDD workflow and its dependency plugins."
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared technical skills for TypeScript web projects: TypeScript, unit testing, security, Zod, React, Next.js, Fastify, Drizzle, PostgreSQL, React Testing Library, Mermaid.",
+      "version": "1.0.0"
+    }
+  ]
 }

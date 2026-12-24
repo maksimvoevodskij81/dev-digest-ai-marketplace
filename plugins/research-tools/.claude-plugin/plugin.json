@@ -1,0 +1,8 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only researcher agent that answers questions from the current repository (code, docs, specs) or from public web sources, with evidence and a not-found list.",
+  "author": {
+    "name": "maksimvoevodskij81"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared technical skills for TypeScript web projects: TypeScript, unit testing, security, Zod, React, Next.js, Fastify, Drizzle, PostgreSQL, React Testing Library and Mermaid.",
+  "author": {
+    "name": "maksimvoevodskij81"
+  }
+}
