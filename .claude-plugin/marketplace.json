@@ -1,0 +1,8 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "owner": { "name": "maksimvoevodskij81" },
+  "metadata": {
+    "description": "Reusable parts of the DevDigest harness: an SDD workflow and its dependency plugins."
+  },
+  "plugins": []
+}
