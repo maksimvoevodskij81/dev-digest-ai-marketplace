@@ -26,7 +26,7 @@ Agents used here: `sdd-engineering:implementer`, `architecture-review:architectu
 
 ## 1. Implement, group by group
 - Take the plan's `Parallel groups` line. For each group:
-  - `multi`: start one `implementer` per task, in the background, all at once (disjoint owned
+  - `multi`: start one `sdd-engineering:implementer` per task, in the background, all at once (disjoint owned
     paths are guaranteed by the plan). `single`: one task at a time, in order.
   - Brief each implementer with: plan path, task id, what earlier tasks already delivered
     (names, paths, commit), and "do not touch" for paths of tasks running in parallel.
@@ -52,9 +52,10 @@ plus the plan's live checks. If you cannot find the commands in the docs, ask th
   verifier finds an AC without a test.
 
 ## 4. Gate
-- `plan-verifier` with the plan path and the range. It must trace every AC -> task -> test ->
+- `sdd-engineering:plan-verifier` with the plan path and the range. It must trace every AC -> task -> test ->
   commit. Any `missing`/`partial` AC -> back to step 1 for that AC, or to the user if it needs a
-  decision. Save its final report to `specs/<feature>/verification.md` (for the PR).
+  decision. Save its final report to `specs/<feature>/verification.md` and commit it with any new or
+  changed `INSIGHTS.md` in one `docs:` commit (for the PR).
 
 ## 5. Finish
 - Run the `engineering-insights` skill for the touched modules.

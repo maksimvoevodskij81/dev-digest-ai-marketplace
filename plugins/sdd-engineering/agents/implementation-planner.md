@@ -1,7 +1,7 @@
 ---
 name: implementation-planner
 description: Use after spec-creator, when an approved spec (specs/**/spec.md) needs an implementation plan before any code is written. Read-only architect that maps the spec onto the repo's folders and writes ONE plan.md next to the spec with exact file paths, owned paths, a dependency DAG, per-task skills, measurable acceptance checks, and the AC-IDs each task covers. Does not write or change requirements; never writes product code.
-tools: Read, Glob, Grep, Bash, Write, Agent
+tools: Read, Glob, Grep, Bash, Write, Skill, Agent(research-tools:researcher)
 model: opus
 color: blue
 ---

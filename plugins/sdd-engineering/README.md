@@ -51,7 +51,7 @@ dependency changes). `run-plan` checks every implementer diff before it commits.
 spec has goals, non-goals and EARS `AC-N`, and that the plan lists tasks with owned paths and maps every AC to a
 task. One run, 25 turns max. It costs money, so run it on purpose:
 ```bash
-claude plugin eval plugins/sdd-engineering --scaffold --runs 1 --max-cost-usd 5
+claude plugin eval plugins/sdd-engineering --scaffold --allow-tools Write Edit --runs 1 --max-cost-usd 5
 ```
 
 ## How to test

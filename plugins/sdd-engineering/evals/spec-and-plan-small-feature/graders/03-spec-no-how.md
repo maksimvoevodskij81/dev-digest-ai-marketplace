@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: specs/truncate/spec.md
 weight: 1
 ---
 

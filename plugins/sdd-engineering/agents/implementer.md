@@ -40,9 +40,9 @@ No hook enforces these in this plugin, so you must keep them yourself.
    module you touch (a top-level folder with its own manifest or `INSIGHTS.md`).
 2. Load each skill named in the task's `Skills` with the `Skill` tool (they use full names, for
    example `engineering-paved-path:typescript-expert`). Typical sets: backend ->
-   `fastify-best-practices`, `drizzle-orm-patterns`, `zod`; ui -> `react-best-practices`,
-   `next-best-practices`, `react-testing-library`; always -> `unit-testing` when you write tests and
-   `security` for input, auth or secrets. All of them live in the `engineering-paved-path` plugin.
+   `engineering-paved-path:fastify-best-practices`, `engineering-paved-path:drizzle-orm-patterns`, `engineering-paved-path:zod`; ui -> `engineering-paved-path:react-best-practices`,
+   `engineering-paved-path:next-best-practices`, `engineering-paved-path:react-testing-library`; always -> `engineering-paved-path:unit-testing` when you write tests and
+   `engineering-paved-path:security` for input, auth or secrets. All of them live in the `engineering-paved-path` plugin.
 3. Read the code around your Owned paths, then implement.
 4. Verify in every module you touched, with the typecheck, lint and unit-test commands the repo
    documents (`CLAUDE.md`, `AGENTS.md`, testing docs, or the module's own scripts). At most 3 fix

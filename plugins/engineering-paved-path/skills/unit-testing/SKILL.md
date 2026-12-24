@@ -1,6 +1,6 @@
 ---
 name: unit-testing
-description: Rules for writing plain vitest unit tests (*.test.ts, not integration tests such as *.it.test.ts) - fixed clock, cleanup after each test, mocks only at I/O boundaries, LLM through a fake provider, no snapshots of dynamic output, a comment with the expected behaviour before every assertion. Use whenever you write, extend or review a unit test file - also when the request is just "add tests for X" or "cover this function". Not for integration tests (real database) or browser e2e.
+description: Rules for writing plain vitest unit tests (*.test.ts, not integration tests such as *.it.test.ts) - fixed clock, cleanup after each test, mocks only at I/O boundaries, external services (including LLM calls) through fakes, no snapshots of dynamic output, a comment with the expected behaviour before every assertion. Use whenever you write, extend or review a unit test file - also when the request is just "add tests for X" or "cover this function". Not for integration tests (real database) or browser e2e.
 ---
 
 # unit-testing
