@@ -12,3 +12,6 @@ A tiny TypeScript helper library.
 
 ## Rules
 - Do not edit `package-lock.json`.
+
+## Specs
+Specs and plans live in `specs/<feature>/` (no date prefix), for example `specs/truncate/spec.md`.
