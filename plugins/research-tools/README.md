@@ -10,7 +10,7 @@ evidence and an explicit "not found" list.
 ## Install
 ```
 /plugin marketplace add <owner>/<repo>
-/plugin install research-tools@<marketplace-name>
+/plugin install research-tools@dev-digest-ai-marketplace
 ```
 (Dependencies are installed with it.)
 

@@ -13,7 +13,7 @@ is `NO RULES FOUND`.
 ## Install
 ```
 /plugin marketplace add <owner>/<repo>
-/plugin install architecture-review@<marketplace-name>
+/plugin install architecture-review@dev-digest-ai-marketplace
 ```
 (Dependencies are installed with it.)
 

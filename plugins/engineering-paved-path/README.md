@@ -23,7 +23,7 @@ The `unit-testing` skill was generalised (no project names); its project-specifi
 ## Install
 ```
 /plugin marketplace add <owner>/<repo>
-/plugin install engineering-paved-path@<marketplace-name>
+/plugin install engineering-paved-path@dev-digest-ai-marketplace
 ```
 (Dependencies are installed with it.)
 

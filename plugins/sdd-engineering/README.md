@@ -25,7 +25,7 @@ top-level folder with its own `INSIGHTS.md` or package manifest.
 ## Install
 ```
 /plugin marketplace add <owner>/<repo>
-/plugin install sdd-engineering@<marketplace-name>
+/plugin install sdd-engineering@dev-digest-ai-marketplace
 ```
 (Dependencies are installed with it.)
 
