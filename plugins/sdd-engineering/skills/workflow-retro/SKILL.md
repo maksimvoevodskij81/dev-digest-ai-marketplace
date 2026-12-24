@@ -15,7 +15,7 @@ automatic.
   order, their reports, retries, fixes after review, and the usage numbers the harness reported.
 - **`deep`:** also read the transcripts from disk; the parent's usage summary can miss nested
   subagents, the files do not:
-  `node "${CLAUDE_PLUGIN_ROOT}/skills/workflow-retro/scripts/collect.mjs" [--session <id>] [--since <ISO time>]`
+  `node "${CLAUDE_SKILL_DIR}/scripts/collect.mjs" [--session <id>] [--since <ISO time>]`
   It prints one row per subagent run (agent, model, task, turns, output tokens, cache read, cache
   write, tool calls by name, duration) and the max parallelism. Use `--since` to cut to one run.
   Read-only; never open other projects' transcripts. The script only reads local files and prints to the terminal; it sends nothing anywhere.

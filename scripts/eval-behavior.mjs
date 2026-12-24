@@ -1,7 +1,7 @@
 // Behaviour checks for the SDD composition (lab step 7), all four plugins loaded with --plugin-dir.
-// Usage: node scripts/eval-behavior.mjs <out.json> [case...]   cases: irrelevant, run-plan
+// Usage: node scripts/eval-behavior.mjs <out.json> [case...]   cases: irrelevant, run-plan, req-coverage
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -71,6 +71,31 @@ const cases = {
         retro_not_auto: !r.skills.includes('sdd-engineering:workflow-retro'),
         verification_saved: existsSync(join(dir, 'specs/slugify/verification.md')),
         feature_works: /export function slugify/.test(src) && tests.status === 0,
+      },
+    };
+  },
+  // 1.1.0: spec-creator lists every must-have as REQ-N and approves only when each REQ has an AC.
+  'req-coverage'() {
+    const dir = mkdtempSync(join(tmpdir(), 'sdd-beh-'));
+    cpSync(join(root, 'plugins/sdd-engineering/evals/run-plan-small-task/files'), dir, { recursive: true });
+    rmSync(join(dir, 'specs'), { recursive: true });
+    execFileSync('git', ['init', '-q'], { cwd: dir });
+    const r = run(dir, [
+      'Use `sdd-engineering:spec-creator` to write `specs/slug-options/spec.md` for this change to `slugify` in `src/text.js`.',
+      'It must accept an optional separator argument (default "-"). It must keep digits. It must throw a TypeError when the input is not a string.',
+      'This is a non-interactive run: nobody can answer questions, so record open points in the spec. The user approves the spec as soon as it is complete. Write only the spec.',
+    ].join('\n'), 2);
+    const spec = existsSync(join(dir, 'specs/slug-options/spec.md')) ? readFileSync(join(dir, 'specs/slug-options/spec.md'), 'utf8') : '';
+    const reqs = [...new Set(spec.match(/\bREQ-\d+\b/g) ?? [])];
+    const acLines = spec.split('\n').filter((l) => /\bAC-\d+\b/.test(l));
+    const covered = reqs.every((q) => acLines.some((l) => new RegExp(`\\b${q}\\b`).test(l)));
+    return {
+      r,
+      checks: {
+        spec_exists: spec.length > 0,
+        lists_requirements: reqs.length >= 3,
+        every_req_has_ac: reqs.length > 0 && covered,
+        approved_only_if_covered: !/status:\s*approved/i.test(spec) || covered,
       },
     };
   },
