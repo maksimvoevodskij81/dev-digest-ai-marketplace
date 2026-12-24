@@ -18,6 +18,8 @@ function parseDoc(text) {
     const k = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
     if (!k) continue;
     let v = k[2].trim();
+    // block scalars (`>` / `|`) would silently become ">"; fail loudly instead
+    if (/^[>|][+-]?$/.test(v)) throw new Error(`frontmatter key "${k[1]}": write it on one line, block scalars are not supported`);
     if (/^(".*"|'.*')$/.test(v)) v = v.slice(1, -1);
     fm[k[1]] = v;
   }
