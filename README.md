@@ -23,7 +23,21 @@ https://maksimvoevodskij81.github.io/dev-digest-ai-marketplace/
 | `architecture-review` | 1.0.0 | engineering-paved-path |
 | `sdd-engineering` | 1.1.0 (stable: 1.0.0) | the three above |
 
-Owners are in `CODEOWNERS`. Each plugin has its own README and CHANGELOG.
+Owners are in `CODEOWNERS`. Each plugin has its own README, CHANGELOG and COMPATIBILITY.
+
+```mermaid
+graph LR
+  SDD["sdd-engineering<br/>4 agents, 3 skills, evals"]
+  AR["architecture-review<br/>agent architecture-reviewer"]
+  RT["research-tools<br/>agent researcher"]
+  EPP["engineering-paved-path<br/>11 skills"]
+  SDD -->|"^1.0.0"| AR
+  SDD -->|"^1.0.0"| RT
+  SDD -->|"^1.0.0"| EPP
+  AR -->|"^1.0.0"| EPP
+```
+
+Release order: `engineering-paved-path` and `research-tools`, then `architecture-review`, then `sdd-engineering`.
 
 ## Docs
 
@@ -37,10 +51,12 @@ Owners are in `CODEOWNERS`. Each plugin has its own README and CHANGELOG.
 
 | What | How to run |
 |---|---|
-| Schema | `claude plugin validate .` and `claude plugin validate ./plugins/<name>` (also in CI) |
+| Schema | `claude plugin validate .` and `claude plugin validate ./plugins/<name> --strict` (also in CI) |
 | SDD quality and cost | `node scripts/eval-sdd.mjs <runs> <out.json>` |
 | Behaviour, negative and 1.1.0 cases | `node scripts/eval-behavior.mjs <out.json> [irrelevant run-plan req-coverage]` |
-| Update and rollback | `scripts/demo-release.sh <project dir>` |
+| No secrets or absolute paths | `node scripts/check-portable.mjs` (also in CI) |
+| Changed plugin has a new version | `node scripts/check-version.mjs <base commit>` (also in CI, on pull requests) |
+| Install, workflow, update, rollback, smoke eval | `scripts/demo-release.sh <project dir> <prompt file>` |
 
 ## Release history
 

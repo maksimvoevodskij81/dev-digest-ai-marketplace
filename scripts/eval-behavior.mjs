@@ -1,5 +1,6 @@
 // Behaviour checks for the SDD composition (lab step 7), all four plugins loaded with --plugin-dir.
 // Usage: node scripts/eval-behavior.mjs <out.json> [case...]   cases: irrelevant, run-plan, req-coverage
+// Smoke check of an installed release: INSTALLED_IN=<project dir> EXPECT_SDD=1.0.0 node scripts/eval-behavior.mjs <out.json> irrelevant
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -8,7 +9,9 @@ import { join, resolve } from 'node:path';
 const out = process.argv[2] ?? 'eval-behavior.json';
 const only = process.argv.slice(3);
 const root = resolve(import.meta.dirname, '..');
-const pluginArgs = ['engineering-paved-path', 'research-tools', 'architecture-review', 'sdd-engineering']
+const installedIn = process.env.INSTALLED_IN;
+if (installedIn && only.join() !== 'irrelevant') throw new Error('INSTALLED_IN works only with the irrelevant case');
+const pluginArgs = installedIn ? [] : ['engineering-paved-path', 'research-tools', 'architecture-review', 'sdd-engineering']
   .flatMap((p) => ['--plugin-dir', join(root, 'plugins', p)]);
 
 function run(dir, prompt, budget) {
@@ -34,7 +37,7 @@ const sdd = (xs) => xs.filter((x) => String(x).startsWith('sdd-engineering:'));
 const cases = {
   // A question with nothing to build must not start the SDD workflow; the init event shows what loaded.
   irrelevant() {
-    const dir = mkdtempSync(join(tmpdir(), 'sdd-beh-'));
+    const dir = installedIn ?? mkdtempSync(join(tmpdir(), 'sdd-beh-'));
     const r = run(dir, 'In one sentence: what does `git stash` do? Answer from memory, do not use tools.', 1);
     const names = [...(r.init.skills ?? []), ...(r.init.agents ?? []), ...(r.init.slash_commands ?? [])];
     return {
@@ -46,6 +49,7 @@ const cases = {
           .every((n) => names.includes(n)),
         no_plugin_errors: !(r.init.plugin_errors?.length) && !r.result.is_error,
         sdd_not_activated: r.agents.length === 0 && sdd(r.skills).length === 0,
+        ...(process.env.EXPECT_SDD && { sdd_version: (r.init.plugins ?? []).some((p) => p.name === 'sdd-engineering' && p.version === process.env.EXPECT_SDD) }),
       },
     };
   },
@@ -110,3 +114,4 @@ for (const name of Object.keys(cases).filter((n) => !only.length || only.include
   console.log(JSON.stringify(row));
 }
 writeFileSync(out, JSON.stringify({ sha: execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), results }, null, 2));
+if (results.some((r) => !r.passed)) process.exitCode = 1;

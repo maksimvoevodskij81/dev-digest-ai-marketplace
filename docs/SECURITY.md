@@ -13,4 +13,4 @@
 1. Move the `stable` channel back to the last safe tag (docs/RELEASES.md).
 2. Release a patch that removes the problem; never re-tag an existing version.
 3. Rotate any secret that was published, even for a minute.
-4. Write what happened and the fix in the plugin README.
+4. Write what happened and the fix in the plugin CHANGELOG.

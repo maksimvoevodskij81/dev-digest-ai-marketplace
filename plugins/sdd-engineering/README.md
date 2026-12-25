@@ -11,8 +11,8 @@ EARS form with ids `AC-N`. The final check traces AC -> task -> test -> commit.
 ## Components
 | Kind | Name | Model | Purpose |
 |---|---|---|---|
-| agent | `spec-creator` | opus | Writes the spec: goals, non-goals, EARS `AC-N`, edge cases. Blocking questions first |
-| agent | `implementation-planner` | opus | Writes `plan.md`: tasks with owned paths, DAG, every task cites its `AC-N` |
+| agent | `spec-creator` | sonnet | Writes the spec: goals, non-goals, EARS `AC-N`, edge cases. Blocking questions first |
+| agent | `implementation-planner` | sonnet | Writes `plan.md`: tasks with owned paths, DAG, every task cites its `AC-N` |
 | agent | `implementer` | sonnet | Implements exactly one task inside its owned paths, no commit |
 | agent | `plan-verifier` | sonnet | Read-only AC -> task -> test -> commit matrix with PASS/FAIL |
 | skill | `run-plan` | - | Runs the plan: implementers, checks, architecture review loop, verifier gate, commits |
@@ -21,6 +21,11 @@ EARS form with ids `AC-N`. The final check traces AC -> task -> test -> commit.
 
 The agents read the repo's own `CLAUDE.md` / `AGENTS.md` for commands, layout and conventions. A "module" is a
 top-level folder with its own `INSIGHTS.md` or package manifest.
+
+## What the repo must provide
+- Typecheck, lint and test commands in its docs (`CLAUDE.md`, `AGENTS.md` or a testing doc). `run-plan` does not
+  guess: when it finds no command, it stops and asks. In a headless run nobody can answer, so document them first.
+- A clean git working tree. `run-plan` commits one task at a time.
 
 ## Install
 ```
@@ -60,5 +65,5 @@ claude plugin validate plugins/sdd-engineering
 node scripts/check-portable.mjs
 ```
 
-## Changelog
-- 1.0.0: first release.
+## More
+[CHANGELOG.md](CHANGELOG.md) lists the releases, [COMPATIBILITY.md](COMPATIBILITY.md) the Claude Code versions.
