@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -19,10 +21,13 @@ jobs:
       - name: Each plugin
         run: |
           for d in plugins/*/; do
-            if [ -f "$d.claude-plugin/plugin.json" ]; then claude plugin validate "$d"; fi
+            if [ -f "$d.claude-plugin/plugin.json" ]; then claude plugin validate "$d" --strict; fi
           done
       - name: No secrets or absolute paths
         run: node scripts/check-portable.mjs
+      - name: Changed plugins have a new version
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-version.mjs "${{ github.event.pull_request.base.sha }}"
   site:
     runs-on: ubuntu-latest
     steps:

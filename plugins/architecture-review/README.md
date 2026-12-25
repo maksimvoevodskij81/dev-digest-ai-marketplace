@@ -29,5 +29,5 @@ In a repo with an architecture rule in `AGENTS.md`, make a change that breaks it
 `architecture-review:architecture-reviewer` with the changed files. Expect `FAIL` and a finding that quotes the
 rule and its location. In a repo without architecture docs, expect `NO RULES FOUND`.
 
-## Changelog
-- 1.0.0: first release.
+## More
+[CHANGELOG.md](CHANGELOG.md), [COMPATIBILITY.md](COMPATIBILITY.md).

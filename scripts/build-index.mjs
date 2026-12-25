@@ -71,6 +71,7 @@ for (const entry of market.plugins) {
 
   const readme = join(dir, 'README.md');
   const changelog = join(dir, 'CHANGELOG.md');
+  const compat = join(dir, 'COMPATIBILITY.md');
   plugins.push({
     name,
     version: manifest.version ?? entry.version ?? '',
@@ -78,7 +79,7 @@ for (const entry of market.plugins) {
     owner: manifest.author?.name || market.owner?.name || '',
     dependencies: (manifest.dependencies || []).map((d) => (typeof d === 'string' ? { name: d, version: '' } : { name: d.name, version: d.version || '' })),
     keywords: manifest.keywords || entry.keywords || [],
-    compatibility: manifest.compatibility || entry.compatibility || null,
+    compatibility: (existsSync(compat) && readText(compat).match(/^Requires: (.+)$/m)?.[1].trim()) || null,
     components,
     readme: existsSync(readme) ? writeBody(`${name}/README.md`, readText(readme)) : null,
     changelog: existsSync(changelog) ? writeBody(`${name}/CHANGELOG.md`, readText(changelog)) : null,

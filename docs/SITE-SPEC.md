@@ -4,7 +4,7 @@ A static catalog of this marketplace, built from the repo at build time. No back
 
 ## Build
 
-- `npm run build:index` runs `scripts/build-index.mjs`. It reads `marketplace.json`, every `plugin.json`, each plugin README, `CHANGELOG.md` (if present) and the frontmatter and body of every skill and agent.
+- `npm run build:index` runs `scripts/build-index.mjs`. It reads `marketplace.json`, every `plugin.json`, each plugin README, `CHANGELOG.md` and `COMPATIBILITY.md` (if present) and the frontmatter and body of every skill and agent.
 - It writes to `site/public/` (not committed): `index.json`, `releases.json` (from git tags `<plugin>--v<version>`, empty list if none), `stats.json` and `bodies/*.md`.
 - `site/` is React + TypeScript + Vite (`base: './'`, so it works under `/dev-digest-ai-marketplace/`). `cd site && npm ci && npm run build` writes `site/dist/`.
 - `.github/workflows/pages.yml` builds and deploys on push to `main`. `validate.yml` builds both on every pull request. Checkout uses `fetch-depth: 0` so tags are visible.
@@ -22,7 +22,7 @@ A static catalog of this marketplace, built from the repo at build time. No back
 
 ## index.json
 
-- `plugins[]`: `name`, `version`, `description`, `owner`, `dependencies[]` (`name`, `version` range), `keywords[]`, `compatibility` (or null), `components[]` (`kind`, `name`), `readme` and `changelog` (path under `public/`, or null).
+- `plugins[]`: `name`, `version`, `description`, `owner`, `dependencies[]` (`name`, `version` range), `keywords[]`, `compatibility` (the `Requires:` line of the plugin's `COMPATIBILITY.md`, or null), `components[]` (`kind`, `name`), `readme` and `changelog` (path under `public/`, or null).
 - `artifacts[]`: `id` (`<plugin>:<name>`), `kind` (`skill` or `agent`), `plugin`, `name`, `description`, `tools`, `model`, `body` (path to the .md file).
 
 ## Search

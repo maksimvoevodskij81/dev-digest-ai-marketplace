@@ -28,5 +28,5 @@ claude plugin validate plugins/research-tools
 Then ask `research-tools:researcher` "where is X configured in this repo?" and check that every finding has a
 `path:line`, and that a question it cannot answer ends up under "Not found".
 
-## Changelog
-- 1.0.0: first release.
+## More
+[CHANGELOG.md](CHANGELOG.md), [COMPATIBILITY.md](COMPATIBILITY.md).

@@ -1,6 +1,6 @@
 // Fails when a plugin file holds an absolute home path or something that looks like a secret.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 const rules = [
   [/\/Users\/[^/\s]+\//, 'absolute macOS home path'],
@@ -11,12 +11,10 @@ const rules = [
   [/gh[pousr]_[A-Za-z0-9]{20,}/, 'GitHub token'],
 ];
 
-const walk = (dir) => readdirSync(dir).flatMap((f) => {
-  const p = join(dir, f);
-  return statSync(p).isDirectory() ? walk(p) : [p];
-});
+// Files git knows or would add; ignored local output (eval results) is not part of a release.
+const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'plugins'], { encoding: 'utf8' }).split('\n').filter(Boolean);
 
-const problems = walk('plugins').flatMap((file) => {
+const problems = files.flatMap((file) => {
   const text = readFileSync(file, 'utf8');
   return rules.filter(([re]) => re.test(text)).map(([, what]) => `${file}: ${what}`);
 });

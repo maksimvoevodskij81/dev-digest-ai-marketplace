@@ -38,5 +38,5 @@ node scripts/check-portable.mjs
 Then install the plugin and ask for a task that matches a skill (for example "add unit tests for this function")
 and check that the skill is loaded as `engineering-paved-path:<skill>`.
 
-## Changelog
-- 1.0.0: first release.
+## More
+[CHANGELOG.md](CHANGELOG.md), [COMPATIBILITY.md](COMPATIBILITY.md).
