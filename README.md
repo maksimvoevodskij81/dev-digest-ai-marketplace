@@ -62,3 +62,4 @@ Release order: `engineering-paved-path` and `research-tools`, then `architecture
 
 - 2026-12-24: all four plugins at 1.0.0 (tags `<plugin>--v1.0.0` on `c9d0f36`). Installed at project scope in a separate repository, [InvoiceFlow PR #5](https://github.com/maksimvoevodskij81/InvoiceFlow/pull/5), where one feature went through the whole SDD workflow.
 - 2026-12-24: `sdd-engineering` 1.1.0 (tag on `d82dbf6`): spec-creator keeps a spec in draft until every mandatory requirement has an acceptance criterion. The new `req-coverage` eval fails on 1.0.0 and passes on 1.1.0, and the old evals still pass. Rollback to 1.0.0 through the stable channel was rehearsed, and the smoke check passed afterwards.
+- 2026-12-25: full rehearsal on a fresh clone: install 1.0.0, workflow, retro, update, rollback, smoke eval ([results](docs/BEHAVIOR-CHECKS.md#release-rehearsal-2026-12-25)).
